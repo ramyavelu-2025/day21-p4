@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>News Aggregator</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #1e90ff;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0;
+      gap: 10px;
+    }
+
+    select {
+      padding: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 8px 12px;
+      background: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #newsContainer {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 10px 15px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin: 5px 0;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 5px;
+      color: #1e90ff;
+      text-decoration: none;
+    }
+
+    #loading {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+      display: none;
+    }
+
+    #error {
+      text-align: center;
+      color: red;
+      margin-top: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🗞️ News Aggregator</h1>
+  </header>
+
+  <div class="controls">
+    <select id="categorySelect">
+      <option value="general">General</option>
+      <option value="technology">Technology</option>
+      <option value="sports">Sports</option>
+      <option value="business">Business</option>
+      <option value="entertainment">Entertainment</option>
+      <option value="health">Health</option>
+      <option value="science">Science</option>
+    </select>
+    <button id="fetchBtn">Fetch News</button>
+  </div>
+
+  <div id="loading">⏳ Loading news...</div>
+  <div id="error"></div>
+  <div id="newsContainer"></div>
+
+  <script src="./p4.js">
+    
+  </script>
+</body>
+</html>
